@@ -1,0 +1,21 @@
+/* All fonts are open source (SIL Open Font License), from Google Fonts. */
+@font-face { font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url(Shrikhand.woff2) format('woff2'); }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(Karla.woff2) format('woff2'); }
+@font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url(AlfaSlabOne.woff2) format('woff2'); }
+@font-face { font-family: 'Zilla Slab'; font-style: normal; font-weight: 400; font-display: swap; src: url(ZillaSlab.woff2) format('woff2'); }
+@font-face { font-family: 'Zilla Slab'; font-style: normal; font-weight: 600; font-display: swap; src: url(ZillaSlab-1.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(Rubik.woff2) format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(BigShouldersDisplay.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(Barlow.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url(Barlow-1.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: swap; src: url(ChakraPetch.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap; src: url(ChakraPetch-1.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; src: url(Archivo.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(HankenGrotesk.woff2) format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap; src: url(BricolageGrotesque.woff2) format('woff2'); }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(Onest.woff2) format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(Syne.woff2) format('woff2'); }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(Jost.woff2) format('woff2'); }
+@font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url(Italiana.woff2) format('woff2'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(Unbounded.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(Caveat.woff2) format('woff2'); }

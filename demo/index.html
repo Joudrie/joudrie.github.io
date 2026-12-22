@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Website demo</title>
+<meta name="description" content="See your website in a few different styles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Website demo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="restaurant.css">
+<link rel="stylesheet" href="mechanic.css">
+<link rel="stylesheet" href="office.css">
+<link rel="stylesheet" href="salon.css">
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="lib/SplitText.min.js" defer></script>
+<script src="lib/lenis.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<main id="stage"></main>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div id="dock">
+  <div class="styles" role="group" aria-label="Style"><span class="thumb"></span></div>
+  <button class="mine" aria-haspopup="dialog"><span class="dots"><i></i><i></i><i></i></span>Make it yours</button>
+  <div class="types" role="group" aria-label="Kind of business"></div>
+</div>
+<dialog id="yours" data-lenis-prevent aria-label="Make it yours"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
