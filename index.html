@@ -25,47 +25,66 @@
   <i class="orb" aria-hidden="true"></i>
   <nav><b>Sites by Sean Joudrie</b><a href="#talk" hidden>Talk to me</a></nav>
   <h1>Your website is your front window.</h1>
-  <p>I'm Sean, and I build them. Tap a shop.</p>
+  <form class="try"><label for="nm">I'm Sean, and I build them. What's your place called?</label>
+    <div><input id="nm" maxlength="48" placeholder="Your business name" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button>See it</button></div></form>
 </header>
 
 <section id="street" aria-label="Sample websites">
   <div class="row">
-    <a class="shop kitchen" href="demo/#restaurant" data-s="restaurant"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Kitchen</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
+    <a class="shop kitchen" href="demo/#restaurant" data-s="restaurant" data-k="food"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Kitchen</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
     <button class="lamp" aria-label="Turn the street lights on"><i></i></button>
-    <a class="shop garage" href="demo/#mechanic" data-s="mechanic"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Garage</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
+    <a class="shop garage" href="demo/#mechanic" data-s="mechanic" data-k="garage"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Garage</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
     <span class="tree" aria-hidden="true"><i></i></span>
-    <a class="shop office" href="demo/#office" data-s="office"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Office</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
+    <a class="shop office" href="demo/#office" data-s="office" data-k="office"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Office</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
     <button class="lamp" aria-label="Turn the street lights on"><i></i></button>
-    <a class="shop studio" href="demo/#nails-hair" data-s="studio"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Studio</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
+    <a class="shop studio" href="demo/#nails-hair" data-s="studio" data-k="salon"><span class="up"><i></i><i></i><i></i></span><b class="sign">Sean's Studio</b><span class="awn"></span><span class="win"></span><span class="base">Look inside</span></a>
   </div>
   <div class="walk" aria-hidden="true"></div>
 </section>
 
 <main>
+<section id="big" aria-label="What a website can do">
+  <article class="big kitchen" data-k="food" data-u="restaurant/order">
+    <h2>Take orders</h2>
+    <p>They pick it, pay for it and come get it.</p>
+    <div class="front"><b class="sign">Sean's Kitchen</b><span class="awn"></span><div class="bwin"><i class="shade"></i><a href="demo/#restaurant/order" aria-label="Try the ordering sample"></a></div></div>
+    <a class="base" href="demo/#restaurant/order">Try it yourself</a>
+  </article>
+  <article class="big studio" data-k="salon" data-u="nails-hair/lookbook">
+    <h2>Fill the chair</h2>
+    <p>They find a color they love, then book it.</p>
+    <div class="front"><b class="sign">Sean's Studio</b><span class="awn"></span><div class="bwin"><i class="shade"></i><a href="demo/#nails-hair/lookbook" aria-label="Try the salon sample"></a></div></div>
+    <a class="base" href="demo/#nails-hair/lookbook">Try it yourself</a>
+  </article>
+  <article class="big garage" data-k="garage" data-u="mechanic/quote">
+    <h2>Give a price</h2>
+    <p>They tap what’s wrong and see a range before they call.</p>
+    <div class="front"><b class="sign">Sean's Garage</b><span class="awn"></span><div class="bwin"><i class="shade"></i><a href="demo/#mechanic/quote" aria-label="Try the price sample"></a></div></div>
+    <a class="base" href="demo/#mechanic/quote">Try it yourself</a>
+  </article>
+  <article class="big office" data-k="office" data-u="office/booking">
+    <h2>Book a visit</h2>
+    <p>They finish one sentence. You get the appointment.</p>
+    <div class="front"><b class="sign">Sean's Office</b><span class="awn"></span><div class="bwin"><i class="shade"></i><a href="demo/#office/booking" aria-label="Try the booking sample"></a></div></div>
+    <a class="base" href="demo/#office/booking">Try it yourself</a>
+  </article>
+</section>
+
   <section class="note">
+    <a class="all" href="demo/">See all twelve samples</a>
     <h2>Hey, I'm Sean.</h2>
     <p>I've lived in Wakefield, Massachusetts my whole life. A lot of good places are hard to find online, or their website quit working and nobody told them. I fix that.</p>
     <p>I make your homepage first, for free. If you like it, we finish the rest for one price. If you don't, no hard feelings.</p>
     <p>Once it's paid for, it's yours. The website and the web address are in your name. If you want me around for updates, I'm around.</p>
     <p class="sig">Sean</p>
   </section>
-
-  <section class="can">
-    <h2>Some of my favorites</h2>
-    <p>These are samples I made up to show what yours could do. Tap one.</p>
-    <a href="demo/#restaurant/order"><img src="img/restaurant-2.webp" alt="" loading="lazy" width="640" height="800"><span>Take orders</span></a>
-    <a href="demo/#nails-hair/book"><img src="img/studio-2.webp" alt="" loading="lazy" width="640" height="800"><span>Fill the chair</span></a>
-    <a href="demo/#mechanic/quote"><img src="img/mechanic-1.webp" alt="" loading="lazy" width="640" height="800"><span>Give a price range</span></a>
-    <a href="demo/#restaurant/menu"><img src="img/restaurant-1.webp" alt="" loading="lazy" width="640" height="800"><span>Open like a menu</span></a>
-    <a href="demo/#office/team"><img src="img/office-1.webp" alt="" loading="lazy" width="640" height="800"><span>Introduce your people</span></a>
-  </section>
 </main>
 
 <footer id="talk">
   <div class="ask" hidden><h2>Want to see yours?</h2>
-  <p>Tell me the name of your place. I'll make the homepage.</p>
+  <p class="off">Tell me the name of your place. I'll make the homepage.</p>
   <div class="post"></div></div>
-  <small>The shops up top are samples I made. They aren't real businesses.</small>
+  <small>Every shop here is a sample I made, even with your name on it. It isn't that business's real website.</small>
   <small>Sean Joudrie, independent web designer. <a href="privacy.html">Privacy and terms</a></small>
 </footer>
 </body>
