@@ -31,7 +31,7 @@ export const picker = (box, H, { step = 1, from = 0, max = 9, on }) => {
   days.innerHTML = D.map((x, i) => `<button type="button" aria-pressed="${!i}"><small>${x.dow.slice(0, 3)}</small><b>${x.d}</b><small>${x.mon}</small></button>`).join('');
   const draw = () => { let h = ''; for (let t = Math.max(day.H[0], from), n = 0; t < day.H[1] && n < max; t += step, n++) h += `<button type="button" aria-pressed="false" ${(day.d * 31 + Math.round(t * 2) * 17) % 7 < 2 ? 'disabled' : ''} data-t="${t}">${hr(t)}</button>`; slots.innerHTML = h; };
   const press = (list, b) => list.forEach(x => x.setAttribute('aria-pressed', x == b));
-  days.onclick = e => { const b = e.target.closest('button'); if (!b) return; day = D[[...days.children].indexOf(b)]; time = null; press([...days.children], b); draw(); if (!calm) gsap.from(slots.children, { y: 14, opacity: 0, stagger: .025, duration: .35 }); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); on(day, time); };
+  days.onclick = e => { const b = e.target.closest('button'); if (!b) return; day = D[[...days.children].indexOf(b)]; time = null; press([...days.children], b); draw(); if (!calm) gsap.from(slots.children, { y: 14, opacity: 0, stagger: .025, duration: .35 }); days.scrollTo({ left: days.scrollLeft + b.getBoundingClientRect().left - days.getBoundingClientRect().left - (days.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); on(day, time); };
   slots.onclick = e => { const b = e.target.closest('button:not(:disabled)'); if (!b) return; time = +b.dataset.t; press([...slots.children], b); on(day, time); };
   draw(); on(day, time);
 };

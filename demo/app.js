@@ -1,4 +1,4 @@
-// Runs the demo: which business, which style, colors, font and name. Open with ?site=1 to hide the demo buttons.
+// Runs the demo: which business, which style, colors, font and name. Open with ?site=1 to hide the demo buttons. Sean's own site shows it that way inside its big windows and plays it by itself.
 import { $, $$, BY, calm, el, wide, reveal, glide, lock, tint, pullDown } from './kit.js';
 import restaurant from './restaurant.js';
 import mechanic from './mechanic.js';
@@ -119,8 +119,8 @@ st.t = t0; st.s[t0] = s0; $$('.types button').forEach((b, k) => b.setAttribute('
 if (Q.has('look')) st.look = { ...st.look, [cur().id]: +Q.get('look') || 0 };
 const boot = cover(Q.has('site') ? '' : T[t0].label); if (Q.has('site')) boot.I.forEach(e => { e.style.background = (cur().looks[st.look[cur().id] || 0] || cur().looks[0]).v.bg; });
 busy = true; if (calm) wipe.hidden = true; else if (boot.LT.length) { const by = el(`<small>Built by ${BY}</small>`); $('b', wipe).append(by); gsap.from(boot.LT, { yPercent: 135, duration: .5, stagger: .02, ease: 'back.out(1.5)' }); gsap.from(by, { y: 16, opacity: 0, delay: .25, duration: .5, ease: 'power3.out' }); }
-Promise.all([warm(), new Promise(r => setTimeout(r, calm || !boot.LT.length ? 0 : 1150))]).then(async () => { mount(); slide(0); if (!calm) gsap.to('#wipe small', { opacity: 0, y: -10, duration: .2 }); if (!calm) await lift(boot.I, boot.LT); busy = false; if (next) { const n = next; next = null; set(...n); }
+Promise.all([warm(), new Promise(r => setTimeout(r, calm || !boot.LT.length ? 0 : 1150))]).then(async () => { mount(); slide(0); if (!calm && boot.LT.length) gsap.to('#wipe small', { opacity: 0, y: -10, duration: .2 }); if (!calm) await lift(boot.I, boot.LT); busy = false; window.demo.ready = true; if (next) { const n = next; next = null; set(...n); }
   setTimeout(() => { import('./3d/3d.js'); fonts(T.flatMap(t => t.ff)); T.forEach(t => t.styles.forEach(s => (s.pre || []).forEach(n => { new Image().src = `img/${n}.webp`; }))); }, 900); });
 addEventListener('resize', () => { slide(0); fit(); });
-window.demo = { set, T, st };
+window.demo = { set, T, st, name: n => { st.name = n.slice(0, 48); if (root) paint(); }, again: () => { if (!busy) mount(); } };
 if ('serviceWorker' in navigator && location.protocol == 'https:') navigator.serviceWorker.register('sw.js').catch(() => 0);
