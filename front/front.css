@@ -39,3 +39,8 @@
 .k-pole .facts:before{content:'';position:absolute;left:0;right:0;top:0;height:44px;background:repeating-conic-gradient(from 45deg,#111 0 25%,#fff 0 50%) 0 0/44px 44px;border-block:4px solid #111}.k-pole .facts{padding-top:calc(44px + clamp(48px,9vw,110px))}
 .sign .name{transform:skewX(-9deg);transform-origin:0 100%;margin-left:.2em}.sign .name b{font-weight:inherit;color:#8f0f1b}
 .tops{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:420px}.tops button{font:700 17px/1.2 var(--text);padding:12px 16px;border-radius:var(--rad,10px);border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}.tops button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.ten{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px;margin-top:20px;align-items:stretch;pointer-events:auto}.ten output{font:800 clamp(46px,13vw,64px)/1 var(--face);font-variant-numeric:tabular-nums;letter-spacing:.02em;background:#150605;color:#ff4a36;text-shadow:0 0 18px #ff3a2688;padding:12px 16px 10px;border-radius:10px;min-width:3.05em;text-align:center}.ten button{font:700 20px/1.2 var(--text);background:var(--ink);color:var(--on);border:0;border-radius:10px;padding:12px 24px;min-width:6.4em;cursor:pointer;touch-action:manipulation}.ten p{grid-column:1/-1;margin:0;font-size:19px}.ten.won output{color:#7dff6a;text-shadow:0 0 18px #4dff3a99}
+.k-mirror .name{-webkit-box-reflect:below -.16em linear-gradient(#0000 58%,#0003)}
+.k-neon .name span{-webkit-text-stroke:.1em #e3202e;paint-order:stroke fill}
+.k-engine .beat p,.k-room .beat p,.k-nails .beat p{margin-top:clamp(24px,5svh,46px)}
+@media (min-aspect-ratio:95/100){.k-room .logo img{width:calc(var(--lw)*.95)}.k-room .hero .name{width:46%}}
