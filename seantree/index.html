@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sean tree</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#103222">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#103222;--deep:#0a2417;--panel:#184530;--line:#34684c;--ink:#fdf4e6;--soft:#bcd6c2;--ready:#ff7d57;--done:#fdf0d5;--bark:#80502f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0}
+main{max-width:1080px;margin:auto;padding:20px max(16px,3vw) 64px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--panel)}
+.go{background:var(--ready);color:#2a0d03;font-weight:700}
+:focus-visible{outline:3px solid var(--done);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+header h1{font-size:clamp(32px,6vw,46px)}
+.lv{flex:0 1 260px}.lv p{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--deep);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .5s}
+#world{max-width:66ch;margin:0 0 20px;font-size:18px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:680px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.next{background:var(--done);color:#23180c;border-radius:20px;padding:20px}
+.next h2{font-size:27px;margin:4px 0 8px}.next .row{margin-top:16px}
+.next .alt{background:#e9d7b4}.next .due{color:#a32c08}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.due{font-weight:700;color:#ffab91}
+#tree{display:block;width:100%;max-width:560px;margin:auto}
+.limb{cursor:pointer}.limb text{font:600 15px Fredoka,sans-serif;fill:var(--ink)}
+.limb.on text{fill:var(--ready)}
+</style>
+<header><h1>Sean tree</h1><div class="lv"><p><span id="level">Level 1</span><span id="xp">0 XP</span></p><div class="bar"><i id="fill"></i></div></div></header>
+<p id="world"></p><p id="msg" role="status">Loading your quests…</p>
+<div class="top" id="top" hidden>
+<section class="next" aria-live="polite"><p id="nlabel">Do this next</p><h2 id="ntitle"></h2><p id="nwhy"></p><p class="due" id="ndue"></p>
+<div class="row"><button class="go" id="ndone">Done</button><button class="alt" id="nskip">Show another</button><button class="alt" id="quick" aria-pressed="false">Only 5-minute ones</button></div></section>
+<svg id="tree" viewBox="0 0 400 390" role="group" aria-label="Skill tree. Pick a limb to see its quests."></svg>
+</div>
+<style>
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}#chips button[aria-pressed=true]{background:var(--done);color:#23180c;font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.head h2{font-size:27px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:0 0 20px;position:relative}
+#list li:not(:last-child)::before{content:"";position:absolute;left:20px;top:44px;bottom:0;width:4px;background:var(--line);border-radius:4px}
+.tick{width:44px;height:44px;padding:0;border-radius:50%;background:var(--ready);color:#2a0d03;font-weight:700}
+.lock .tick{background:var(--deep);border:3px solid var(--line);color:var(--soft)}.fin .tick{background:var(--done);color:#23180c}
+.lock h3,.lock p{color:var(--soft)}.fin h3{text-decoration:line-through;color:var(--soft)}
+#list h3{font-size:19px;padding-top:9px}#list p{max-width:62ch}
+.sm{min-height:44px;padding:6px 12px;background:none;color:var(--soft);text-decoration:underline}
+#dump{margin-top:34px;background:var(--panel);border-radius:20px;padding:20px}#dump h2{font-size:27px;margin-bottom:6px}
+textarea,input,select{width:100%;background:var(--deep);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+#dump .row{margin-top:10px}#inbox{list-style:none;padding:0;margin:14px 0 0}#inbox li{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+dialog{width:min(520px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border:0;border-radius:20px;padding:20px}dialog::backdrop{background:#04120bcc}
+dialog label{display:block;margin-top:12px;font-weight:700}dialog .row{margin-top:18px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--done);color:#23180c;border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;font-weight:700;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:#e9d7b4}
+</style>
+<section id="work" hidden><nav id="chips" aria-label="Branches"></nav>
+<div class="head"><h2 id="bname"></h2><button id="add">Add quest</button></div><ol id="list"></ol></section>
+<section id="dump" hidden><h2>Bucket list</h2><p>Places, things to make, people, dumb stuff. One at a time.</p>
+<div class="row"><textarea id="dtext" rows="2" aria-label="New bucket list item"></textarea></div>
+<div class="row"><button class="go" id="dsave">Add it</button></div><ul id="inbox"></ul></section>
+<dialog id="dlg"><form id="form"><h2 id="fh">Add quest</h2>
+<label for="ft">Quest</label><input id="ft" required maxlength="120">
+<label for="fw">Details</label><textarea id="fw" rows="3"></textarea>
+<label for="fb">Branch</label><select id="fb"></select>
+<label for="fn">Unlocks after</label><select id="fn"></select>
+<label for="fd">Due date</label><input id="fd" type="date">
+<label for="fx">Size</label><select id="fx"><option value="10">Small, 10 XP</option><option value="25">Medium, 25 XP</option><option value="50">Big, 50 XP</option><option value="100">Boss, 100 XP</option></select>
+<div class="row"><button class="go">Save</button><button type="button" id="fc">Cancel</button><button type="button" id="fdel" class="sm">Delete</button></div></form></dialog>
+<div id="toast" hidden><span id="ttext"></span><button id="tundo">Undo</button></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const B=['Guard','Health','Money','Business','Job','Life'];
+const P=['M200 300 C150 292 95 312 42 268','M200 245 C150 235 90 215 40 150','M200 190 C180 130 140 90 92 52','M200 190 C220 130 260 90 308 52','M200 245 C250 235 310 215 360 150','M200 300 C250 292 305 312 358 268'];
+const L=[[42,314],[40,130],[92,30],[308,30],[360,130],[358,314]];
+let Q=[],I=[],db,cur='Guard',skip=0,quick=false,edit=null,from=null,undo=null,tt;
+const by=id=>Q.find(q=>q.id===id);
+const open=q=>!q.done&&(q.needs||[]).every(n=>!by(n)||by(n).done);
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const due=q=>{if(!q.due)return'';const n=new Date();n.setHours(0,0,0,0);const k=Math.round((day(q.due)-n)/864e5),t=day(q.due).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ return `${q.hard?'Deadline':'Aim for'} ${t}, ${k<0?-k+' days ago':k===0?'today':k===1?'tomorrow':k+' days left'}`};
+const rank=(a,b)=>(a.p??50)-(b.p??50)||(a.due||'9').localeCompare(b.due||'9');
+const urgent=q=>q.hard&&q.due&&(day(q.due)-Date.now())/864e5<7?0:1;
+function nexts(){let a=Q.filter(open);if(quick)a=a.filter(q=>(q.min||99)<=5);return a.sort((a,b)=>urgent(a)-urgent(b)||rank(a,b))}
+function draw(){
+ $('msg').hidden=Q.length>0;if(!Q.length)$('msg').textContent='No quests yet. Add your first one below.';
+ $('top').hidden=!Q.length;$('work').hidden=$('dump').hidden=false;
+ const x=Q.filter(q=>q.done).reduce((s,q)=>s+(+q.xp||10),0);
+ $('level').textContent='Level '+(1+Math.floor(x/100));$('xp').textContent=`${x%100} / 100 XP`;$('fill').style.width=x%100+'%';
+ const N=nexts(),n=N.length?N[skip%N.length]:null;
+ $('nlabel').textContent=n?`Do this next · ${n.b}`:'';$('ntitle').textContent=n?n.t:quick?'No quick ones left':'All clear';
+ $('nwhy').textContent=n?n.why||'':'';$('ndue').textContent=n?due(n):'';$('ndone').hidden=!n;$('ndone').dataset.id=n?n.id:'';$('nskip').hidden=N.length<2;
+ $('quick').setAttribute('aria-pressed',quick);$('quick').textContent=quick?'Show everything':'Only 5-minute ones';
+ tree();
+ $('chips').innerHTML=B.map(b=>{const a=Q.filter(q=>q.b===b);return`<button data-b="${b}" aria-pressed="${b===cur}">${b} ${a.filter(q=>q.done).length}/${a.length}</button>`}).join('');
+ $('bname').textContent=cur;
+ $('list').innerHTML=Q.filter(q=>q.b===cur).sort((a,b)=>(a.o??99)-(b.o??99)).map(q=>{const o=open(q),w=(q.needs||[]).map(by).filter(z=>z&&!z.done);
+  return`<li class="${q.done?'fin':o?'':'lock'}"><button class="tick" data-tick="${esc(q.id)}" ${!q.done&&!o?'disabled':''} aria-label="${q.done?'Mark not done':o?'Mark done':'Locked'}: ${esc(q.t)}">${q.done?'✓':o?'+'+(+q.xp||10):'–'}</button><div><h3>${esc(q.t)}</h3>${q.done?'':`<p>${esc(q.why)}</p>${q.due?`<p class="due">${esc(due(q))}</p>`:''}${w.length?`<p>Unlocks after: ${w.map(z=>esc(z.t)).join(', ')}</p>`:''}`}</div><button class="sm" data-edit="${esc(q.id)}" aria-label="Edit ${esc(q.t)}">Edit</button></li>`}).join('')||'<li>Nothing on this branch yet.</li>';
+ $('inbox').innerHTML=I.map(i=>`<li>${i.done?`<s>${esc(i.text)}</s>`:esc(i.text)}<div class="row"><button class="sm" data-did="${esc(i.id)}">${i.done?'Not yet':'Did it'}</button><button class="sm" data-make="${esc(i.id)}">Make it a quest</button><button class="sm" data-drop="${esc(i.id)}">Delete</button></div></li>`).join('');
+}
+function tree(){
+ const leaf=[[70,250,48],[62,168,58],[120,90,62],[200,70,70],[280,90,62],[338,168,58],[330,250,48],[200,160,80]];
+ $('tree').innerHTML=`<ellipse cx="200" cy="374" rx="170" ry="15" fill="#0a2417"/>`+leaf.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1d5a3a"/>`).join('')+leaf.map(([x,y,r])=>`<circle cx="${x-r*.18}" cy="${y-r*.2}" r="${r*.68}" fill="#27704a"/>`).join('')+
+ `<path d="M176 376 C188 330 186 260 193 185 L207 185 C214 260 212 330 226 376Z" fill="var(--bark)"/><path d="M204 185 L207 185 C214 260 212 330 226 376 L210 376 C204 320 206 250 204 185Z" fill="#5f3920"/>`+
+ B.map((b,i)=>`<g class="limb ${b===cur?'on':''}" data-b="${b}" role="button" tabindex="0" aria-label="${b} branch"><path d="${P[i]}" fill="none" stroke="transparent" stroke-width="48"/><path class="w" d="${P[i]}" fill="none" stroke="${b===cur?'#b5703f':'var(--bark)'}" stroke-width="${b===cur?11:8}" stroke-linecap="round"/><g></g><text x="${L[i][0]}" y="${L[i][1]}" text-anchor="middle">${b}</text></g>`).join('');
+ $('tree').querySelectorAll('.limb').forEach(g=>{const p=g.querySelector('.w'),len=p.getTotalLength(),a=Q.filter(q=>q.b===g.dataset.b).sort((a,b)=>(a.o??99)-(b.o??99));
+  g.querySelector('g').innerHTML=a.map((q,i)=>{const f=a.length<2?1:.24+.76*i/(a.length-1),t=p.getPointAtLength(len*f),o=open(q);return`<circle cx="${t.x}" cy="${t.y}" r="${o?9:7}" fill="${q.done?'var(--done)':o?'var(--ready)':'#0a2417'}" stroke="${q.done||o?'#3a1c0c':'#5d9474'}" stroke-width="2"/>`}).join('')});
+}
+const fail=()=>{$('msg').hidden=false;$('msg').textContent="That didn't save. Check your connection and try again."};
+const up=(id,d)=>db.doc('quests/'+id).update(d).catch(fail);
+function tick(id){const q=by(id);if(!q)return;const d=!q.done;up(id,{done:d,doneAt:d?new Date().toISOString():null});skip=0;
+ toast(d?`+${+q.xp||10} XP`:'Back on the list',()=>up(id,{done:!d}))}
+function toast(t,u){$('ttext').textContent=t;undo=u;$('tundo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+function pick(b){cur=b;draw()}
+function form(q,text){edit=q||null;$('fh').textContent=q?'Edit quest':'Add quest';$('ft').value=q?q.t:(text||'').slice(0,120);$('fw').value=q?q.why||'':(text||'').length>120?text:'';
+ $('fb').innerHTML=B.map(b=>`<option>${b}</option>`).join('');$('fb').value=q?q.b:cur;
+ $('fn').innerHTML='<option value="">Nothing, it’s open now</option>'+(q&&(q.needs||[]).length>1?'<option value="keep">Same as now</option>':'')+Q.filter(z=>z!==q).map(z=>`<option value="${esc(z.id)}">${esc(z.b)}: ${esc(z.t)}</option>`).join('');
+ $('fn').value=q&&q.needs?.length?(q.needs.length>1?'keep':q.needs[0]):'';$('fd').value=q?.due||'';$('fx').value=q?.xp||10;$('fdel').hidden=!q;$('dlg').showModal()}
+$('form').onsubmit=e=>{e.preventDefault();const n=$('fn').value,d={t:$('ft').value.trim(),why:$('fw').value.trim(),b:$('fb').value,due:$('fd').value,xp:+$('fx').value};if(!d.t)return;
+ if(n!=='keep')d.needs=n?[n]:[];
+ if(edit)up(edit.id,d);else{const id='q'+Date.now().toString(36);db.doc('quests/'+id).set({...d,o:Math.max(0,...Q.filter(q=>q.b===d.b).map(q=>q.o||0))+1,p:50,min:30,hard:false,done:false}).then(()=>from&&db.doc('inbox/'+from).delete()).catch(fail)}
+ cur=d.b;$('dlg').close()};
+$('fc').onclick=()=>$('dlg').close();
+$('fdel').onclick=()=>{const{id,...d}=edit;db.doc('quests/'+id).delete().catch(fail);$('dlg').close();toast('Deleted',()=>db.doc('quests/'+id).set(d).catch(fail))};
+$('tundo').onclick=()=>{undo?.();$('toast').hidden=true};
+$('ndone').onclick=e=>tick(e.target.dataset.id);$('nskip').onclick=()=>{skip++;draw()};$('quick').onclick=()=>{quick=!quick;skip=0;draw()};
+$('add').onclick=()=>{from=null;form()};
+$('chips').onclick=e=>{const b=e.target.closest('[data-b]');b&&pick(b.dataset.b)};
+$('tree').onclick=e=>{const b=e.target.closest('.limb');if(b)pick(b.dataset.b)};
+$('tree').onkeydown=e=>{const b=e.target.closest('.limb');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const n=b.dataset.b;pick(n);$('tree').querySelector(`[data-b="${n}"]`).focus()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.tick?tick(b.dataset.tick):b.dataset.edit&&form(by(b.dataset.edit))};
+$('inbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.did||b.dataset.make||b.dataset.drop,i=I.find(i=>i.id===id);if(!i)return;
+ if(b.dataset.did){db.doc('inbox/'+id).update({done:!i.done})}else if(b.dataset.make){from=id;form(null,i.text)}else{db.doc('inbox/'+id).delete().catch(fail);toast('Deleted',()=>db.doc('inbox/'+id).set({text:i.text,at:i.at}).catch(fail))}};
+const keep=()=>{try{localStorage.setItem('dump',$('dtext').value)}catch{}};
+try{$('dtext').value=localStorage.getItem('dump')||''}catch{}
+$('dtext').oninput=keep;
+$('dsave').onclick=()=>{const t=$('dtext').value.trim();if(!t||!db)return;db.doc('inbox/n'+Date.now().toString(36)).set({text:t,at:new Date().toISOString()}).then(()=>{$('dtext').value='';keep();toast('Saved',null)}).catch(fail)};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let base={quests:[],bucket:[]};const S=load('tree-changes')||{quests:{},inbox:{}};
+const mix=(list,ch)=>{const m=Object.fromEntries(list.map(q=>[q.id,q]));for(const[id,c]of Object.entries(ch)){if(c===null)delete m[id];else m[id]={...m[id],...c,id}}return Object.values(m)};
+function refresh(){Q=mix(base.quests,S.quests);I=mix(base.bucket,S.inbox).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(b.at||'').localeCompare(a.at||''));draw()}
+db={doc:p=>{const[c,id]=p.split('/'),go=v=>{S[c][id]=v;store('tree-changes',S);refresh();return Promise.resolve()};return{update:d=>go({...S[c][id],...d}),set:go,delete:()=>go(null)}}};
+(async()=>{
+ const b=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const k=location.hash.length>40?location.hash.slice(1):load('tree-key');
+ if(!k){$('msg').textContent='This page is locked. Open it with your full private link.';return}
+ try{const raw=b(await(await fetch('data.txt',{cache:'no-store'})).text()),key=await crypto.subtle.importKey('raw',b(k),'AES-GCM',false,['decrypt']);
+  base=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));store('tree-key',k);$('world').textContent=base.world;refresh()}
+ catch{$('msg').textContent='That link didn’t unlock the tree. Check that you copied all of it.'}
+})();
+}</script></body></html>
